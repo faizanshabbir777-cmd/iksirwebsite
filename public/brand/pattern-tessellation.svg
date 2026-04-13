@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240">
+  <!-- IKSIR geometric tessellation — derived from a traditional 8/16-pointed
+       Islamic star, repeated on a square lattice. Used at low opacity as a
+       background texture across the site. -->
+  <defs>
+    <g id="iksir-star">
+      <g fill="none" stroke="#0F2E1F" stroke-width="1.1" stroke-linejoin="miter">
+        <!-- 16-point outer star -->
+        <polygon points="60,8 67,30 89,30 71,44 78,66 60,53 42,66 49,44 31,30 53,30" />
+        <!-- 8-point inner star -->
+        <polygon points="60,18 64,32 78,32 67,40 71,54 60,46 49,54 53,40 42,32 56,32" />
+        <!-- inner octagon -->
+        <polygon points="60,28 70,32 70,42 60,46 50,42 50,32" />
+        <!-- corner connectors -->
+        <line x1="0" y1="0" x2="31" y2="30" />
+        <line x1="120" y1="0" x2="89" y2="30" />
+        <line x1="0" y1="120" x2="42" y2="66" />
+        <line x1="120" y1="120" x2="78" y2="66" />
+      </g>
+    </g>
+  </defs>
+  <rect width="240" height="240" fill="none" />
+  <use href="#iksir-star" />
+  <use href="#iksir-star" x="120" />
+  <use href="#iksir-star" y="120" />
+  <use href="#iksir-star" x="120" y="120" />
+</svg>

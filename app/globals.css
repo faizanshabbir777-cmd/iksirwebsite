@@ -3,19 +3,118 @@
 @plugin "@tailwindcss/container-queries";
 @plugin "@tailwindcss/typography";
 
+/* IKSIR brand tokens — locked to the £100M brand brief */
+@theme {
+  /* Brand palette */
+  --color-iksir-forest: #0f2e1f;
+  --color-iksir-forest-deep: #081a11;
+  --color-iksir-gold: #b8963e;
+  --color-iksir-gold-soft: #d4b56a;
+  --color-iksir-parchment: #f5f3ee;
+  --color-iksir-parchment-deep: #ece8dd;
+  --color-iksir-white: #ffffff;
+  --color-iksir-charcoal: #3a3a3a;
+  --color-iksir-muted: #8a8a8a;
+  --color-iksir-line: #e3dfd3;
+  --color-iksir-blush: #e8c4b8;
+
+  /* Cycle phase colours (Section 5 interactive) */
+  --color-phase-menstrual: #c97a6a;
+  --color-phase-follicular: #c8a86a;
+  --color-phase-ovulation: #6e9b8e;
+  --color-phase-luteal: #8a6a8e;
+
+  /* Type scale tokens */
+  --font-display:
+    var(--font-cormorant), "Cormorant Garamond", "Freight Display",
+    "Times New Roman", serif;
+  --font-sans:
+    var(--font-inter), var(--font-geist-sans), ui-sans-serif, system-ui,
+    sans-serif;
+  --font-mono:
+    var(--font-jetbrains), "JetBrains Mono", ui-monospace, "SFMono-Regular",
+    Menlo, monospace;
+}
+
 @layer base {
   *,
   ::after,
   ::before,
   ::backdrop,
   ::file-selector-button {
-    border-color: var(--color-gray-200, currentColor);
+    border-color: var(--color-iksir-line, currentColor);
+  }
+
+  html {
+    color-scheme: light;
+    background-color: var(--color-iksir-parchment);
+    color: var(--color-iksir-charcoal);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    font-feature-settings: "ss01", "cv11";
+  }
+
+  ::selection {
+    background: var(--color-iksir-gold);
+    color: var(--color-iksir-parchment);
   }
 }
 
-@media (prefers-color-scheme: dark) {
-  html {
-    color-scheme: dark;
+@layer utilities {
+  .font-display {
+    font-family: var(--font-display);
+    font-feature-settings: "lnum", "ss01";
+    letter-spacing: -0.012em;
+  }
+
+  .font-mono-data {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.02em;
+  }
+
+  .iksir-container {
+    width: 100%;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 1.25rem;
+    padding-right: 1.25rem;
+    max-width: 80rem;
+  }
+
+  @media (min-width: 768px) {
+    .iksir-container {
+      padding-left: 2.5rem;
+      padding-right: 2.5rem;
+    }
+  }
+
+  /* Brief section padding standard: 80–120px between sections */
+  .iksir-section {
+    padding-top: 5rem;
+    padding-bottom: 5rem;
+  }
+  @media (min-width: 768px) {
+    .iksir-section {
+      padding-top: 7.5rem;
+      padding-bottom: 7.5rem;
+    }
+  }
+
+  /* Geometric pattern background — used at low opacity on alternating sections */
+  .iksir-pattern {
+    background-image: url("/brand/pattern-tessellation.svg");
+    background-size: 240px 240px;
+    background-repeat: repeat;
+  }
+  .iksir-pattern-soft {
+    background-image: url("/brand/pattern-tessellation.svg");
+    background-size: 240px 240px;
+    background-repeat: repeat;
+    opacity: 0.06;
   }
 }
 
@@ -28,5 +127,16 @@
 a,
 input,
 button {
-  @apply focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-neutral-400 focus-visible:ring-offset-2 focus-visible:ring-offset-neutral-50 dark:focus-visible:ring-neutral-600 dark:focus-visible:ring-offset-neutral-900;
+  @apply focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-iksir-gold/60 focus-visible:ring-offset-2 focus-visible:ring-offset-iksir-parchment;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
 }
